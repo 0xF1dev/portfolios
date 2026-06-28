@@ -1,14 +1,16 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
 
-	let { width = 400, hidden = $bindable(false), title, children } = $props();
+	let { width = 400, height = 400, hidden = $bindable(false), title, disableMaximize = false, children } = $props();
 
 	let initialX = $state(0);
 	let x = $state(200);
 	let initialY = $state(0);
-	let y = $state(200);
+	let y = $state(70);
 	let isDragging = $state(false);
 	let windowElement: Element;
+	let isMaximized = $state(false);
+	let isNotMaximized = $state(false); // for the demaximize animation
 
 	function drag(event: any) {
 		if (!isDragging) return;
@@ -25,8 +27,10 @@
 
 <div
 	class="window"
+	class:maximized={isMaximized}
+	class:unmaximized={isNotMaximized}
 	style:transform={`translate(${x}px, ${y}px)`}
-	style={`width: ${width}px;`}
+	style={`--width: ${width}px; --height: ${height}px;`}
 	bind:this={windowElement}
 	transition:fly={{ duration: 200, y: 20 }}
 >
@@ -50,8 +54,23 @@
 				}}
 				title="close"
 			></button>
-			<div class="btn"></div>
-			<div class="btn"></div>
+			<button
+				class="btn"
+				onclick={() => {
+					hidden = true;
+				}}
+				title="minimize"
+			></button>
+			<button
+				class="btn"
+				onclick={() => {
+					isMaximized = !isMaximized;
+					isNotMaximized = !isMaximized;
+					console.log(isMaximized, isNotMaximized);
+				}}
+				disabled={disableMaximize}
+				title="maximize"
+			></button>
 		</div>
 		<span>{title}</span>
 	</div>
@@ -61,13 +80,46 @@
 </div>
 
 <style lang="scss">
+	@keyframes maximize {
+		from {
+		}
+		to {
+			width: 100vw;
+			height: 100vh;
+			transform: translate(0, 0);
+			border-radius: 0;
+		}
+	}
+
+	@keyframes unmaximize {
+		from {
+			width: 100vw;
+			height: 100vh;
+			transform: translate(0, 0);
+			border-radius: 0;
+		}
+		to {
+		}
+	}
+
 	.window {
 		position: absolute;
 		border: 1px solid #323232;
 		border-radius: 12px;
 		overflow: hidden;
 		background-color: #121212;
-        height: max-content;
+		height: var(--height);
+		width: var(--width);
+		box-shadow: 0px 0px 24px #080808;
+
+		&.maximized {
+			animation: maximize 0.2s forwards ease-in-out;
+			z-index: 99;
+		}
+
+		&.unmaximized {
+			animation: unmaximize 0.2s forwards ease-in-out;
+		}
 
 		.top-bar {
 			width: 100%;
@@ -89,9 +141,13 @@
 					transition: 0.2s;
 					border: none;
 
-					&:hover {
+					&:hover:not(:disabled) {
 						background-color: #363636;
 						cursor: pointer;
+					}
+
+					&:disabled {
+						opacity: 0.3;
 					}
 				}
 			}
@@ -100,6 +156,11 @@
 				font-size: 8pt;
 				margin-right: 1rem;
 			}
+		}
+
+		.content {
+			height: 100%;
+			overflow-y: scroll;
 		}
 	}
 </style>

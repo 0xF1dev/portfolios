@@ -5,6 +5,7 @@
 	import userIcon from '$lib/assets/user.png';
 	import catIcon from '$lib/assets/cat.png';
 	import archiveIcon from '$lib/assets/archive.png';
+	import powerIcon from '$lib/assets/power.png';
 
 	import rusty from '$lib/assets/rusty-rect.avif';
 	import chonky from '$lib/assets/chonke.avif';
@@ -16,8 +17,17 @@
 	import rustLogo from '$lib/assets/rust-logo.avif';
 	import goLogo from '$lib/assets/go-logo.avif';
 	import svelteLogo from '$lib/assets/svelte-logo.avif';
+	import { slide } from 'svelte/transition';
 
-	let portfolioHidden = $state(true);
+	let isPoweredOn = $state(true);
+	let shuttingOff = $state(false);
+
+	let promptReady = $state(false);
+	let promptText = $state('');
+	let promptOutput = $state(`PortfoliOS v0.1 -- type "help" to get a list of commands.\n\n`);
+	let promptLocked = $state(false);
+
+	let portfolioHidden = $state(false);
 	let kittyHidden = $state(true);
 	let projectsHidden = $state(true);
 
@@ -32,99 +42,185 @@
 			clearInterval(interval);
 		};
 	});
+
+	function poweroffEnvironment() {
+		if (shuttingOff) return;
+		shuttingOff = true;
+		setTimeout(() => {
+			isPoweredOn = false;
+		}, 800);
+		setTimeout(() => {
+			promptOutput = `PortfoliOS v0.1 -- type "help" to get a list of commands.\n\n`
+			promptReady = true;
+			shuttingOff = false;
+		}, 1200);
+	}
+
+	function submitCommand() {
+		if (promptLocked) return;
+		promptLocked = true;
+		promptOutput += `$ ${promptText}\n`;
+		const prompt = promptText;
+		promptText = '';
+		setTimeout(
+			() => {
+				switch (prompt) {
+					case 'help':
+						promptOutput += `PortfoliOS v0.1 commands:\n- help: show this message\n- clear: clear the terminal\n- start: start the PortfoliOS desktop environment\n`;
+						break;
+
+					case 'clear':
+						promptOutput = '';
+						break;
+
+					case 'start':
+						promptOutput += `starting PortfoliOS desktop environment...`;
+						setTimeout(() => {
+							promptOutput = '';
+						}, 2000);
+						setTimeout(() => {
+							isPoweredOn = true;
+						}, 4000);
+						break;
+
+					default:
+						promptOutput += `${prompt}: command not found.\n`;
+						break;
+				}
+				promptLocked = false;
+			},
+			Math.floor(Math.random() * 1000)
+		);
+	}
 </script>
 
-<div id="wrapper">
-	<div id="bg"></div>
-	<div id="top-clock">
-		<span id="clock"
-			>{time.getDate() +
-				'/' +
-				(time.getMonth() + 1) +
-				'/' +
-				time.getFullYear() +
-				' ' +
-				time.getHours() +
-				':' +
-				time.getMinutes()}</span
-		>
-	</div>
-	<div id="taskbar">
-		<div id="bar">
-			<button
-				class="bar-btn"
-				onclick={() => {
-					portfolioHidden = !portfolioHidden;
-				}}><img src={userIcon} alt="" class="bar-icon" /></button
-			>
-			<button
-				class="bar-btn"
-				onclick={() => {
-					kittyHidden = !kittyHidden;
-				}}><img src={catIcon} alt="" class="bar-icon" /></button
-			>
-			<button
-				class="bar-btn"
-				onclick={() => {
-					projectsHidden = !projectsHidden;
-				}}><img src={archiveIcon} alt="" class="bar-icon" /></button
+{#if isPoweredOn}
+	<div id="wrapper">
+		<div id="bg">
+			<div id="bg-glow"></div>
+		</div>
+		<div id="top-clock" in:slide={{ axis: 'y', duration: 200, delay: 300 }}>
+			<span id="clock"
+				>{time.getDate() +
+					'/' +
+					(time.getMonth() + 1) +
+					'/' +
+					time.getFullYear() +
+					' ' +
+					time.getHours() +
+					':' +
+					time.getMinutes()}</span
 			>
 		</div>
-	</div>
-	{#if !portfolioHidden}
-		<Window bind:hidden={portfolioHidden} title="Portfolio"
-			><div id="portfolio-wrapper">
-				<img src={userIcon} alt="Icon" id="icon" />
-				<h2>Ciao! I'm Giacomo</h2>
-				<p>An italian 13yo building stuff for fun</p>
-				<div id="skills">
-					<img src={svelteLogo} alt="Svelte" id="svelte" /><img src={rustLogo} alt="Rust" /><img
-						src={goLogo}
-						alt="Golang"
+		<div id="taskbar" in:slide={{ axis: 'y', duration: 200, delay: 500 }}>
+			<div id="bar">
+				<button
+					class="bar-btn"
+					onclick={() => {
+						portfolioHidden = !portfolioHidden;
+					}}><img src={userIcon} alt="" class="bar-icon" /></button
+				>
+				<button
+					class="bar-btn"
+					onclick={() => {
+						kittyHidden = !kittyHidden;
+					}}><img src={catIcon} alt="" class="bar-icon" /></button
+				>
+				<button
+					class="bar-btn"
+					onclick={() => {
+						projectsHidden = !projectsHidden;
+					}}><img src={archiveIcon} alt="" class="bar-icon" /></button
+				>
+				<button class="bar-btn" onclick={poweroffEnvironment}
+					><img src={powerIcon} alt="" class="bar-icon" /></button
+				>
+			</div>
+		</div>
+		{#if !portfolioHidden}
+			<Window bind:hidden={portfolioHidden} title="Portfolio" height={300} disableMaximize={true}
+				><div id="portfolio-wrapper">
+					<img src={userIcon} alt="Icon" id="icon" />
+					<h2>Ciao! I'm Giacomo</h2>
+					<p>An italian 13yo building stuff for fun</p>
+					<div id="skills">
+						<img src={svelteLogo} alt="Svelte" id="svelte" /><img src={rustLogo} alt="Rust" /><img
+							src={goLogo}
+							alt="Golang"
+						/>
+					</div>
+				</div>
+				<a href="mailto:0xf1dev@proton.me" id="mail">0xf1dev@proton.me</a>
+			</Window>
+		{/if}
+		{#if !kittyHidden}
+			<Window bind:hidden={kittyHidden} title="My kittys :3" width={512} height={728}
+				><div
+					style="height: 100%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;"
+				>
+					<img
+						src={rusty}
+						alt=""
+						style="width: 512px; height: auto; display: flex; user-select: none;"
+					/><img
+						src={chonky}
+						alt=""
+						style="width: 512px; height: auto; display: flex; user-select: none;"
 					/>
-				</div>
-			</div></Window
-		>
-	{/if}
-	{#if !kittyHidden}
-		<Window bind:hidden={kittyHidden} title="My kittys :3" width={512}
-			><img
-				src={rusty}
-				alt=""
-				style="width: 512px; height: auto; display: flex; user-select: none;"
-			/><img
-				src={chonky}
-				alt=""
-				style="width: 512px; height: auto; display: flex; user-select: none;"
-			/></Window
-		>
-	{/if}
-	{#if !projectsHidden}
-		<Window bind:hidden={projectsHidden} title="My projects"
-			><div id="projects-wrapper">
-				<h1>My projects</h1>
-				<div id="projects">
-					<div class="project">
-						<img src={portfoliosImg} alt="" />
-						<a href="https://stardance.hackclub.com/projects/27436">PortfoliOS</a>
-						<p>The website you're on right now.</p>
+				</div></Window
+			>
+		{/if}
+		{#if !projectsHidden}
+			<Window bind:hidden={projectsHidden} title="My projects" width={600} height={600}
+				><div id="projects-wrapper">
+					<h1>My projects</h1>
+					<div id="projects">
+						<div class="project">
+							<img src={portfoliosImg} alt="" />
+							<a href="https://stardance.hackclub.com/projects/27436">PortfoliOS</a>
+							<p>The website you're on right now.</p>
+						</div>
+						<div class="project">
+							<img src={bulktypstImg} alt="" />
+							<a href="https://stardance.hackclub.com/projects/26734">Bulktypst</a>
+							<p>A simple CLI that renders a Typst template in bulk from data in a CSV file.</p>
+						</div>
+						<div class="project">
+							<img src={cevetImg} alt="" />
+							<a href="/#">Cogito Ergo Vet</a>
+							<p>Website for an italian vet webinar agency. (currently in dev)</p>
+						</div>
+						<p>And many more private (and better) projects!</p>
 					</div>
-					<div class="project">
-						<img src={bulktypstImg} alt="" />
-						<a href="https://stardance.hackclub.com/projects/26734">Bulktypst</a>
-						<p>A simple CLI that renders a Typst template in bulk from data in a CSV file.</p>
-					</div>
-					<div class="project">
-						<img src={cevetImg} alt="" />
-						<a href="/#">Cogito Ergo Vet</a>
-						<p>Website for an italian vet webinar agency. (currently in dev)</p>
-					</div>
-					<p>And many more private (and better) projects!</p>
-				</div>
-			</div></Window
-		>
-	{/if}
-</div>
+				</div></Window
+			>
+		{/if}
+	</div>
+{:else}
+	<div id="terminal">
+		{#if promptReady}
+			<span id="output" bind:innerText={promptOutput} contenteditable="false"></span>
+			<span id="input"
+				>root@localhost#
+				<div id="prompt">{promptText}</div>
+				<div id="cursor"></div></span
+			>
+			<!-- svelte-ignore a11y_autofocus -->
+			<input
+				type="text"
+				name=""
+				id=""
+				bind:value={promptText}
+				onkeydown={(e) => {
+					if (e.code === 'Enter') {
+						submitCommand();
+					}
+				}}
+				autofocus={true}
+			/>
+		{/if}
+	</div>
+{/if}
 
 <style lang="scss">
 	@font-face {
@@ -133,11 +229,66 @@
 		src: url('/Satoshi-Variable.woff2');
 	}
 
+	@font-face {
+		font-family: 'Tabular';
+		font-display: swap;
+		src: url('/Tabular-Variable.woff2');
+	}
+
+	@keyframes cursorblink {
+		50% {
+			opacity: 0;
+		}
+	}
+
+	#terminal {
+		width: 100%;
+		height: 100%;
+		position: absolute;
+		top: 0;
+		left: 0;
+		background-color: #000;
+		color: #3b9d26;
+		font-family: 'Tabular';
+		font-weight: 600;
+		padding: 1rem;
+
+		input {
+			background-color: transparent;
+			outline: none;
+			border: none;
+			opacity: 0;
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			cursor: default;
+		}
+
+		#input {
+			display: flex;
+			margin-top: 0.5rem;
+
+			#prompt {
+				margin-left: 0.5rem;
+			}
+
+			#cursor {
+				width: 0.5em;
+				height: 1lh;
+				background-color: #3b9d26;
+				animation: cursorblink 1.5s step-end infinite;
+			}
+		}
+	}
+
 	#wrapper {
 		width: 100vw;
 		height: 100vh;
 		color: #fff;
 		font-family: 'Satoshi';
+		user-select: none;
 
 		#bg {
 			width: 100%;
@@ -147,15 +298,27 @@
 			top: 0;
 			left: 0;
 			z-index: -1;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+
+			#bg-glow {
+				width: 40%;
+				height: 20%;
+				background: radial-gradient(#303030, #121212);
+				border-radius: 100px;
+				filter: blur(990px);
+			}
 
 			&::after {
 				content: 'PortfoliOS';
 				font-size: 64pt;
-				color: #242424;
-				height: 90%;
+				color: #363636;
+				text-shadow: 0px 0px 12px #000;
 				display: flex;
 				align-items: center;
 				justify-content: center;
+				position: absolute;
 			}
 		}
 
@@ -177,6 +340,7 @@
 				border-radius: 100px;
 				border: 1px solid #242424;
 				user-select: none;
+				box-shadow: 0px 0px 24px #080808;
 			}
 		}
 
@@ -198,6 +362,7 @@
 				border: 1px solid #242424;
 				display: flex;
 				gap: 0.5rem;
+				box-shadow: 0px 0px 24px #080808;
 
 				.bar-btn {
 					border: none;
@@ -224,41 +389,43 @@
 			display: flex;
 			flex-direction: column;
 			align-items: center;
-			margin: 1rem 0;
+			justify-content: center;
+			padding-top: 1rem;
 
 			#icon {
 				background-color: #242424;
 				width: 48px;
 				height: 48px;
-                padding: 0.4rem;
-                border-radius: 100px;
+				padding: 0.4rem;
+				border-radius: 100px;
 			}
 
-            h2 {
-                margin-bottom: 0;
-            }
+			h2 {
+				margin-bottom: 0;
+			}
 
-            #skills {
-                width: 50%;
-                display: flex;
-                justify-content: space-around;
+			#skills {
+				width: 50%;
+				display: flex;
+				gap: 2rem;
+				justify-content: center;
 
-                img {
-                    width: 32px;
-                    height: auto;
-                    object-fit: contain;
-                    filter: grayscale(100%);
-                    transition: 0.2s;
+				img {
+					width: 32px;
+					height: auto;
+					object-fit: contain;
+					filter: grayscale(100%);
+					transition: 0.2s;
 
-                    &:hover {
-                        filter: none;
-                    }
+					&:hover {
+						filter: none;
+					}
 
-                    &#svelte {
-                        width: 24px;
-                    }
-                }
-            }
+					&#svelte {
+						width: 24px;
+					}
+				}
+			}
 		}
 
 		#projects-wrapper {
@@ -273,6 +440,7 @@
 				flex-direction: column;
 				align-items: center;
 				gap: 0.5rem;
+				margin-bottom: 1.5rem;
 
 				.project {
 					border: 1px solid #323232;
@@ -280,6 +448,7 @@
 					display: flex;
 					flex-direction: column;
 					align-items: center;
+					width: 90%;
 
 					img {
 						margin-top: 0.5rem;
@@ -302,6 +471,15 @@
 					}
 				}
 			}
+		}
+
+		#mail {
+			width: 100%;
+			display: flex;
+			justify-content: center;
+			text-align: center;
+			margin-top: 1rem;
+			color: #fff;
 		}
 	}
 </style>
