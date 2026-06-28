@@ -6,6 +6,7 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<title>PortfoliOS | 0xF1</title>
 </svelte:head>
 
 {@render children()}

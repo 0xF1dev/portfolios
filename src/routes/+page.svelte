@@ -103,13 +103,13 @@
 			<span id="clock"
 				>{time.getDate() +
 					'/' +
-					(time.getMonth() + 1) +
+					String((time.getMonth() + 1)).padStart(2, '0') +
 					'/' +
 					time.getFullYear() +
 					' ' +
-					time.getHours() +
+					String(time.getHours()).padStart(2, '0') +
 					':' +
-					time.getMinutes()}</span
+					String(time.getMinutes()).padStart(2, '0')}</span
 			>
 		</div>
 		<div id="taskbar" in:slide={{ axis: 'y', duration: 200, delay: 500 }}>
