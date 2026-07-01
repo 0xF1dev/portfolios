@@ -101,9 +101,9 @@
 		</div>
 		<div id="top-clock" in:slide={{ axis: 'y', duration: 200, delay: 300 }}>
 			<span id="clock"
-				>{time.getDate() +
+				>{String(time.getDate()).padStart(2, '0') +
 					'/' +
-					String((time.getMonth() + 1)).padStart(2, '0') +
+					String(time.getMonth() + 1).padStart(2, '0') +
 					'/' +
 					time.getFullYear() +
 					' ' +
