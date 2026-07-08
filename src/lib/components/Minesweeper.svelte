@@ -35,7 +35,6 @@
 
 	let gameStarted = $state(false);
 
-	// let solvedCells = $state(0);
 	let gameOver = $state(false);
 
 	let solvedCells = $derived.by(() => {
@@ -49,16 +48,6 @@
 		});
 		return count;
 	});
-
-	// $effect(() => {
-	// 	grid.forEach((row) => {
-	// 		row.forEach((cell) => {
-	// 			if ((cell.isFlagged && cell.isMine) || (cell.isRevealed && !cell.isMine)) {
-	// 				solvedCells+=1
-	// 			}
-	// 		})
-	// 	})
-	// })
 
 	function getCoordsFromIndex(index: number) {
 		return { x: index % height, y: Math.floor(index / height) };
@@ -102,7 +91,6 @@
 			neighbors.push(grid[y + 1][x + 1]); // bottom-right
 		}
 
-		// console.log(neighbors)
 		return neighbors;
 	}
 
@@ -144,7 +132,6 @@
 		if (!gameStarted) {
 			init(getIndexFromCoords(x, y));
 			grid[y][x].isRevealed = true;
-			// solvedCells += 1;
 			getNeighboringItems(x, y).forEach((item) => {
 				const coords = getCoordsFromIndex(item.index);
 				handleClick(coords.x, coords.y);
@@ -163,7 +150,6 @@
 					handleClick(coords.x, coords.y);
 				});
 			}
-			// solvedCells += 1;
 		}
 	}
 
@@ -172,11 +158,6 @@
 
 		if (gameStarted && !gameOver && solvedCells !== width * height && !grid[y][x].isRevealed) {
 			grid[y][x].isFlagged = !grid[y][x].isFlagged;
-			// if (!grid[y][x].isFlagged) {
-			// 	solvedCells -= 1;
-			// } else if (grid[y][x].isMine) {
-			// 	solvedCells += 1;
-			// }
 		}
 	}
 </script>
