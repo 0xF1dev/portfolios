@@ -7,7 +7,7 @@
 	import archiveIcon from '$lib/assets/archive.png';
 	import powerIcon from '$lib/assets/power.png';
 
-	import rusty from '$lib/assets/rusty-rect.avif';
+	import rusty from '$lib/assets/rusty.avif';
 	import chonky from '$lib/assets/chonke.avif';
 
 	import portfoliosImg from '$lib/assets/portfolios.avif';
@@ -154,7 +154,7 @@
 			</Window>
 		{/if}
 		{#if !kittyHidden}
-			<Window bind:hidden={kittyHidden} title="My kittys :3" width={512} height={728}
+			<Window bind:hidden={kittyHidden} title="My kittys :3" width={512} height={684}
 				><div
 					style="height: 100%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;"
 				>
