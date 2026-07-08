@@ -8,12 +8,12 @@
 	let initialY = $state(0);
 	let y = $state(70);
 	let isDragging = $state(false);
-	let windowElement: Element;
 	let isMaximized = $state(false);
 	let isNotMaximized = $state(false); // for the demaximize animation
 
 	function drag(event: any) {
 		if (!isDragging) return;
+		isDragging = true
 		x = event.clientX - initialX;
 		y = event.clientY - initialY;
 	}
@@ -29,9 +29,9 @@
 	class="window"
 	class:maximized={isMaximized}
 	class:unmaximized={isNotMaximized}
+	class:dragging={isDragging}
 	style:transform={`translate(${x}px, ${y}px)`}
 	style={`--width: ${width}px; --height: ${height}px;`}
-	bind:this={windowElement}
 	transition:fly={{ duration: 200, y: 20 }}
 >
 	<div
@@ -111,6 +111,11 @@
 		height: var(--height);
 		width: var(--width);
 		box-shadow: 0px 0px 24px #080808;
+		transition: opacity 0.2s;
+
+		&.dragging {
+			opacity: 0.6;
+		}
 
 		&.maximized {
 			animation: maximize 0.2s forwards ease-in-out;
