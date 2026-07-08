@@ -259,7 +259,7 @@
 				<button
 					class="bar-btn"
 					onclick={() => {
-						golHidden = !golHidden;
+						settingsHidden = !settingsHidden;
 					}}
 					aria-label="Game of Life"
 					><svg
