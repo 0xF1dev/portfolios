@@ -5,6 +5,7 @@
 	import rusty from '$lib/assets/rusty.avif';
 	import chonky from '$lib/assets/chonke.avif';
 
+	import aglangImg from '$lib/assets/aglang.avif'
 	import portfoliosImg from '$lib/assets/portfolios.avif';
 	import bulktypstImg from '$lib/assets/bulktypst.avif';
 	import cevetImg from '$lib/assets/cevet.avif';
@@ -314,6 +315,11 @@
 				><div id="projects-wrapper">
 					<h1>My projects</h1>
 					<div id="projects">
+						<div class="project">
+							<img src={aglangImg} alt="" />
+							<a href="https://stardance.hackclub.com/projects/30366">Aglang</a>
+							<p>A basic esoteric language made to be similar to Assembly.</p>
+						</div>
 						<div class="project">
 							<img src={portfoliosImg} alt="" />
 							<a href="https://stardance.hackclub.com/projects/27436">PortfoliOS</a>
