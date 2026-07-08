@@ -5,7 +5,7 @@
 	import rusty from '$lib/assets/rusty.avif';
 	import chonky from '$lib/assets/chonke.avif';
 
-	import aglangImg from '$lib/assets/aglang.avif'
+	import aglangImg from '$lib/assets/aglang.avif';
 	import portfoliosImg from '$lib/assets/portfolios.avif';
 	import bulktypstImg from '$lib/assets/bulktypst.avif';
 	import cevetImg from '$lib/assets/cevet.avif';
@@ -13,7 +13,7 @@
 	import rustLogo from '$lib/assets/rust-logo.avif';
 	import goLogo from '$lib/assets/go-logo.avif';
 	import svelteLogo from '$lib/assets/svelte-logo.avif';
-	import { slide } from 'svelte/transition';
+	import { fade, slide } from 'svelte/transition';
 	import Minesweeper from '$lib/components/Minesweeper.svelte';
 	import GameOfLife from '$lib/components/GameOfLife.svelte';
 
@@ -30,6 +30,9 @@
 	let projectsHidden = $state(true);
 	let minesweeperHidden = $state(true);
 	let golHidden = $state(true);
+	let settingsHidden = $state(false);
+
+	let background = $state('default');
 
 	let time = $state(new Date());
 
@@ -75,8 +78,8 @@
 
 					case 'fetch':
 						promptOutput += ` ,_     _\n |\\\\_,-~/\n / _  _ |    ,--.\n(  @  @ )   / ,-'\n \\  _T_/-._( (\n /         \`. \\\n|         _  \\ |\n \\ \\ ,  /      |\n  || |-_\\__   /\n ((_/\`(____,-'\n`;
-						let osData = navigator.platform.split(' ')
-						promptOutput += `-----------------\nOS: PortfoliOS v1.0\nHost: ${osData[0]}\nArchitecture: ${osData[1]}\n`
+						let osData = navigator.platform.split(' ');
+						promptOutput += `-----------------\nOS: PortfoliOS v1.0\nHost: ${osData[0]}\nArchitecture: ${osData[1]}\n`;
 						break;
 
 					case 'start':
@@ -102,9 +105,20 @@
 
 {#if isPoweredOn}
 	<div id="wrapper">
-		<div id="bg">
-			<div id="bg-glow"></div>
-		</div>
+		<div id="black-bg"></div>
+		{#if background === 'default'}
+			<div id="bg" class="bg-element" transition:fade={{ duration: 200 }}>
+				<div id="bg-glow"></div>
+			</div>
+		{:else if background === 'go'}
+			<div id="go-bg" class="bg-element" transition:fade={{ duration: 200 }}>
+				<img src={chonky} alt="" />
+			</div>
+		{:else if background === 'rust'}
+			<div id="rust-bg" class="bg-element" transition:fade={{ duration: 200 }}>
+				<img src={rusty} alt="" />
+			</div>
+		{/if}
 		<div id="top-clock" in:slide={{ axis: 'y', duration: 200, delay: 300 }}>
 			<span id="clock"
 				>{String(time.getDate()).padStart(2, '0') +
@@ -242,6 +256,28 @@
 						/><path d="M3 12h1" /><path d="M20 18h1" /><path d="M3 18h1" /><path d="M6 14v2" /></svg
 					></button
 				>
+				<button
+					class="bar-btn"
+					onclick={() => {
+						golHidden = !golHidden;
+					}}
+					aria-label="Game of Life"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="32"
+						height="32"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#fff"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="icon icon-tabler icons-tabler-outline icon-tabler-settings"
+						><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+							d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"
+						/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg
+					></button
+				>
 				<button class="bar-btn" onclick={poweroffEnvironment} aria-label="Turn off environment"
 					><svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -354,6 +390,35 @@
 				</div>
 			</Window>
 		{/if}
+		{#if !settingsHidden}
+			<Window bind:hidden={settingsHidden} title="Settings" width={600} height={300}>
+				<div id="settings-wrapper">
+					<div id="background-settings" class="section">
+						<h2>Background</h2>
+						<div id="btns">
+							<button
+								onclick={() => {
+									background = 'default';
+								}}
+								class:selected={background === 'default'}>Default</button
+							>
+							<button
+								onclick={() => {
+									background = 'go';
+								}}
+								class:selected={background === 'go'}>Go</button
+							>
+							<button
+								onclick={() => {
+									background = 'rust';
+								}}
+								class:selected={background === 'rust'}>Rust</button
+							>
+						</div>
+					</div>
+				</div>
+			</Window>
+		{/if}
 	</div>
 {:else}
 	<div id="terminal">
@@ -453,7 +518,15 @@
 		font-family: 'Satoshi';
 		user-select: none;
 
-		#bg {
+		#black-bg {
+			position: absolute;
+			z-index: -2;
+			background-color: #000;
+			width: 100%;
+			height: 100%;
+		}
+
+		.bg-element {
 			width: 100%;
 			height: 100%;
 			background-color: #121212;
@@ -464,7 +537,19 @@
 			display: flex;
 			justify-content: center;
 			align-items: center;
+		}
 
+		#go-bg,
+		#rust-bg {
+			img {
+				width: 100%;
+				height: 100%;
+				filter: brightness(20%) blur(20px);
+				object-fit: cover;
+			}
+		}
+
+		#bg {
 			#bg-glow {
 				width: 40%;
 				height: 20%;
@@ -640,6 +725,36 @@
 		#gol-wrapper {
 			width: 100%;
 			height: 100%;
+		}
+
+		#settings-wrapper {
+			padding: 0.5rem 2rem;
+
+			#background-settings {
+				#btns {
+					display: flex;
+					gap: 1rem;
+
+					button {
+						background-color: #242424;
+						color: #fff;
+						border: 1px solid #242424;
+						padding: 0.5rem;
+						width: 100px;
+						border-radius: 12px;
+						cursor: pointer;
+						transition: 0.2s;
+
+						&:hover {
+							background-color: #303030;
+						}
+
+						&.selected {
+							border: 1px solid #363636;
+						}
+					}
+				}
+			}
 		}
 
 		#mail {
