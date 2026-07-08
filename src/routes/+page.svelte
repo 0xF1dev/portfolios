@@ -51,6 +51,12 @@
 		shuttingOff = true;
 		setTimeout(() => {
 			isPoweredOn = false;
+			portfolioHidden = false;
+			kittyHidden = true;
+			projectsHidden = true;
+			minesweeperHidden = true;
+			golHidden = true;
+			settingsHidden = true;
 		}, 800);
 		setTimeout(() => {
 			promptOutput = `PortfoliOS v1.0 -- type "help" to get a list of commands.\n\n`;
