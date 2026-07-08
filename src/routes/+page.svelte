@@ -30,7 +30,7 @@
 	let projectsHidden = $state(true);
 	let minesweeperHidden = $state(true);
 	let golHidden = $state(true);
-	let settingsHidden = $state(false);
+	let settingsHidden = $state(true);
 
 	let background = $state('default');
 
