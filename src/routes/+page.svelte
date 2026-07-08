@@ -3,9 +3,6 @@
 	import { onMount } from 'svelte';
 
 	import userIcon from '$lib/assets/user.png';
-	import catIcon from '$lib/assets/cat.png';
-	import archiveIcon from '$lib/assets/archive.png';
-	import powerIcon from '$lib/assets/power.png';
 
 	import rusty from '$lib/assets/rusty.avif';
 	import chonky from '$lib/assets/chonke.avif';
@@ -50,7 +47,7 @@
 			isPoweredOn = false;
 		}, 800);
 		setTimeout(() => {
-			promptOutput = `PortfoliOS v0.1 -- type "help" to get a list of commands.\n\n`
+			promptOutput = `PortfoliOS v0.1 -- type "help" to get a list of commands.\n\n`;
 			promptReady = true;
 			shuttingOff = false;
 		}, 1200);
@@ -118,27 +115,91 @@
 					class="bar-btn"
 					onclick={() => {
 						portfolioHidden = !portfolioHidden;
-					}}><img src={userIcon} alt="" class="bar-icon" /></button
+					}}
+					aria-label="Portfolio"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="32"
+						height="32"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#fff"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="icon icon-tabler icons-tabler-outline icon-tabler-user"
+						><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+							d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"
+						/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg
+					></button
 				>
 				<button
 					class="bar-btn"
 					onclick={() => {
 						kittyHidden = !kittyHidden;
-					}}><img src={catIcon} alt="" class="bar-icon" /></button
+					}}
+					aria-label="my kittys"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="32"
+						height="32"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#fff"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="icon icon-tabler icons-tabler-outline icon-tabler-cat"
+						><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+							d="M20 3v10a8 8 0 1 1 -16 0v-10l3.432 3.432a7.963 7.963 0 0 1 4.568 -1.432c1.769 0 3.403 .574 4.728 1.546l3.272 -3.546"
+						/><path d="M2 16h5l-4 4" /><path d="M22 16h-5l4 4" /><path
+							d="M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"
+						/><path d="M9 11v.01" /><path d="M15 11v.01" /></svg
+					></button
 				>
 				<button
 					class="bar-btn"
 					onclick={() => {
 						projectsHidden = !projectsHidden;
-					}}><img src={archiveIcon} alt="" class="bar-icon" /></button
+					}}
+					aria-label="My projects"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="32"
+						height="32"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#fff"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="icon icon-tabler icons-tabler-outline icon-tabler-archive"
+						><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+							d="M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2"
+						/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" /><path d="M10 12l4 0" /></svg
+					></button
 				>
-				<button class="bar-btn" onclick={poweroffEnvironment}
-					><img src={powerIcon} alt="" class="bar-icon" /></button
+				<button class="bar-btn" onclick={poweroffEnvironment} aria-label="Turn off environment"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="32"
+						height="32"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#fff"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="icon icon-tabler icons-tabler-outline icon-tabler-power"
+						><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+							d="M7 6a7.75 7.75 0 1 0 10 0"
+						/><path d="M12 4l0 8" /></svg
+					></button
 				>
 			</div>
 		</div>
 		{#if !portfolioHidden}
-			<Window bind:hidden={portfolioHidden} title="Portfolio" height={300} disableMaximize={true}
+			<Window bind:hidden={portfolioHidden} title="Portfolio" height={335} disableMaximize={true}
 				><div id="portfolio-wrapper">
 					<img src={userIcon} alt="Icon" id="icon" />
 					<h2>Ciao! I'm Giacomo</h2>
@@ -150,6 +211,7 @@
 						/>
 					</div>
 				</div>
+				<a href="mailto:contact@0xf1.dev" id="mail">contact@0xf1.dev</a>
 				<a href="mailto:0xf1dev@proton.me" id="mail">0xf1dev@proton.me</a>
 			</Window>
 		{/if}
@@ -375,11 +437,6 @@
 					&:hover {
 						cursor: pointer;
 						background-color: #363636;
-					}
-
-					.bar-icon {
-						width: 32px;
-						height: auto;
 					}
 				}
 			}
