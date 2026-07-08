@@ -2,8 +2,6 @@
 	import Window from '$lib/components/Window.svelte';
 	import { onMount } from 'svelte';
 
-	import userIcon from '$lib/assets/user.png';
-
 	import rusty from '$lib/assets/rusty.avif';
 	import chonky from '$lib/assets/chonke.avif';
 
@@ -265,7 +263,22 @@
 		{#if !portfolioHidden}
 			<Window bind:hidden={portfolioHidden} title="Portfolio" height={335} disableMaximize={true}
 				><div id="portfolio-wrapper">
-					<img src={userIcon} alt="Icon" id="icon" />
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="48"
+						height="48"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#fff"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="icon icon-tabler icons-tabler-outline icon-tabler-user"
+						id="icon"
+						><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+							d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"
+						/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></svg
+					>
 					<h2>Ciao! I'm Giacomo</h2>
 					<p>An italian 13yo building stuff for fun</p>
 					<div id="skills">
@@ -533,8 +546,6 @@
 
 			#icon {
 				background-color: #242424;
-				width: 48px;
-				height: 48px;
 				padding: 0.4rem;
 				border-radius: 100px;
 			}
