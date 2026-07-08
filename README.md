@@ -1,6 +1,12 @@
 # PortfoliOS
 
-This is a WebOS/Portfolio website, built for the Stardance challenge.
+This is a WebOS/Portfolio website, built for the Stardance challenge with Svelte.
 
-## Technologies
-It's really simple, just a SSG built with SvelteKit.
+## Features
+- Desktop environment
+- My info
+- My projects
+- My kitties :3
+- Minesweeper game
+- Conway's Game of Life
+- A terminal with various commands
