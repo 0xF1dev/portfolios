@@ -15,6 +15,8 @@
 	import goLogo from '$lib/assets/go-logo.avif';
 	import svelteLogo from '$lib/assets/svelte-logo.avif';
 	import { slide } from 'svelte/transition';
+	import Minesweeper from '$lib/components/Minesweeper.svelte';
+	import GameOfLife from '$lib/components/GameOfLife.svelte';
 
 	let isPoweredOn = $state(true);
 	let shuttingOff = $state(false);
@@ -27,6 +29,8 @@
 	let portfolioHidden = $state(false);
 	let kittyHidden = $state(true);
 	let projectsHidden = $state(true);
+	let minesweeperHidden = $state(true);
+	let golHidden = $state(true);
 
 	let time = $state(new Date());
 
@@ -179,6 +183,60 @@
 						/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" /><path d="M10 12l4 0" /></svg
 					></button
 				>
+				<button
+					class="bar-btn"
+					onclick={() => {
+						minesweeperHidden = !minesweeperHidden;
+					}}
+					aria-label="Minesweeper"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="32"
+						height="32"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#fff"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="icon icon-tabler icons-tabler-outline icon-tabler-bomb"
+						><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+							d="M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0l.001 .001"
+						/><path d="M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1" /><path
+							d="M7 13a3 3 0 0 1 3 -3"
+						/></svg
+					></button
+				>
+				<button
+					class="bar-btn"
+					onclick={() => {
+						golHidden = !golHidden;
+					}}
+					aria-label="Game of Life"
+					><svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="32"
+						height="32"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="#fff"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="icon icon-tabler icons-tabler-outline icon-tabler-chart-grid-dots"
+						><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path
+							d="M16 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"
+						/><path d="M4 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path
+							d="M4 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"
+						/><path d="M16 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M8 18h8" /><path
+							d="M18 20v1"
+						/><path d="M18 3v1" /><path d="M6 20v1" /><path d="M6 10v-7" /><path
+							d="M12 3v18"
+						/><path d="M18 8v8" /><path d="M8 12h13" /><path d="M21 6h-1" /><path
+							d="M16 6h-13"
+						/><path d="M3 12h1" /><path d="M20 18h1" /><path d="M3 18h1" /><path d="M6 14v2" /></svg
+					></button
+				>
 				<button class="bar-btn" onclick={poweroffEnvironment} aria-label="Turn off environment"
 					><svg
 						xmlns="http://www.w3.org/2000/svg"
@@ -256,6 +314,20 @@
 					</div>
 				</div></Window
 			>
+		{/if}
+		{#if !minesweeperHidden}
+			<Window bind:hidden={minesweeperHidden} title="Minesweeper" width={600} height={700}>
+				<div id="minesweeper-wrapper">
+					<Minesweeper></Minesweeper>
+				</div>
+			</Window>
+		{/if}
+		{#if !golHidden}
+			<Window bind:hidden={golHidden} title="Game of Life" width={600} height={700}>
+				<div id="gol-wrapper">
+					<GameOfLife></GameOfLife>
+				</div>
+			</Window>
 		{/if}
 	</div>
 {:else}
@@ -528,6 +600,19 @@
 					}
 				}
 			}
+		}
+
+		#minesweeper-wrapper {
+			width: 100%;
+			height: 100%;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		#gol-wrapper {
+			width: 100%;
+			height: 100%;
 		}
 
 		#mail {
