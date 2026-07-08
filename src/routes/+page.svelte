@@ -69,7 +69,7 @@
 			() => {
 				switch (prompt) {
 					case 'help':
-						promptOutput += `PortfoliOS v1.0 commands:\n- help: show this message\n- clear: clear the terminal\n- start: start the PortfoliOS desktop environment\n`;
+						promptOutput += `PortfoliOS v1.0 commands:\n- help: show this message\n- clear: clear the terminal\n- fetch: show system info\n- start: start the PortfoliOS desktop environment\n`;
 						break;
 
 					case 'clear':
