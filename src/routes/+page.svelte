@@ -23,7 +23,7 @@
 
 	let promptReady = $state(false);
 	let promptText = $state('');
-	let promptOutput = $state(`PortfoliOS v0.1 -- type "help" to get a list of commands.\n\n`);
+	let promptOutput = $state(`PortfoliOS v1.0 -- type "help" to get a list of commands.\n\n`);
 	let promptLocked = $state(false);
 
 	let portfolioHidden = $state(false);
@@ -51,7 +51,7 @@
 			isPoweredOn = false;
 		}, 800);
 		setTimeout(() => {
-			promptOutput = `PortfoliOS v0.1 -- type "help" to get a list of commands.\n\n`;
+			promptOutput = `PortfoliOS v1.0 -- type "help" to get a list of commands.\n\n`;
 			promptReady = true;
 			shuttingOff = false;
 		}, 1200);
@@ -67,11 +67,17 @@
 			() => {
 				switch (prompt) {
 					case 'help':
-						promptOutput += `PortfoliOS v0.1 commands:\n- help: show this message\n- clear: clear the terminal\n- start: start the PortfoliOS desktop environment\n`;
+						promptOutput += `PortfoliOS v1.0 commands:\n- help: show this message\n- clear: clear the terminal\n- start: start the PortfoliOS desktop environment\n`;
 						break;
 
 					case 'clear':
 						promptOutput = '';
+						break;
+
+					case 'fetch':
+						promptOutput += ` ,_     _\n |\\\\_,-~/\n / _  _ |    ,--.\n(  @  @ )   / ,-'\n \\  _T_/-._( (\n /         \`. \\\n|         _  \\ |\n \\ \\ ,  /      |\n  || |-_\\__   /\n ((_/\`(____,-'\n`;
+						let osData = navigator.platform.split(' ')
+						promptOutput += `-----------------\nOS: PortfoliOS v1.0\nHost: ${osData[0]}\nArchitecture: ${osData[1]}\n`
 						break;
 
 					case 'start':
@@ -398,6 +404,10 @@
 			width: 100%;
 			height: 100%;
 			cursor: default;
+		}
+
+		#output {
+			white-space: pre;
 		}
 
 		#input {
